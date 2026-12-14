@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { HashLink } from "react-router-hash-link";
@@ -15,6 +15,16 @@ import cyodaLogo from "@/assets/cyoda-logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Close the mobile menu on every navigation. Most route changes remount the
+  // page (and this header with it), but same-page hash links, aliased routes
+  // and links to the current page keep this instance mounted.
+  const location = useLocation();
+  const [menuLocationKey, setMenuLocationKey] = useState(location.key);
+  if (location.key !== menuLocationKey) {
+    setMenuLocationKey(location.key);
+    setIsMenuOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/98 backdrop-blur-sm">
